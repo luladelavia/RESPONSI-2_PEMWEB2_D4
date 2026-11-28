@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Kategori Perangkat Lab Komputer - LabTrack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">Manajemen Kategori Perangkat Lab</h1>
+        <p class="text-sm text-gray-500">Laboratorium Teknik Komputer</p>
+      </div>
+      <a href="index.html" class="text-blue-600 hover:underline">← Kembali ke Dashboard</a>
+    </div>
+
+    <div id="alertBox" class="hidden p-4 mb-4 rounded text-sm font-medium"></div>
+
+    <div id="formSection" class="bg-white p-6 rounded-lg shadow mb-6">
+      <h2 id="formTitle" class="text-lg font-semibold mb-4">Tambah Kategori Perangkat Baru</h2>
+      <form id="kategoriForm" class="space-y-4">
+        <input type="hidden" id="kategoriId">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Nama Kategori *</label>
+          <input type="text" id="namaKategori" required class="mt-1 w-full border rounded p-2" placeholder="Contoh: Perangkat Jaringan, Mikrokontroler, Komponen PC">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Deskripsi</label>
+          <textarea id="deskripsi" rows="2" class="mt-1 w-full border rounded p-2" placeholder="Contoh: Router, Switch, Access Point, Kabel LAN, dan Crimping Tool..."></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" id="btnSubmit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Simpan</button>
+          <button type="button" id="btnCancel" onclick="resetForm()" class="hidden bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500">Batal</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div id="loadingIndicator" class="p-6 text-center text-gray-500">Memuat data kategori...</div>
+      <table id="kategoriTable" class="hidden w-full text-left border-collapse">
+        <thead class="bg-gray-200 text-gray-700 text-sm uppercase">
+          <tr>
+            <th class="p-3 border-b">No</th>
+            <th class="p-3 border-b">Nama Kategori</th>
+            <th class="p-3 border-b">Deskripsi</th>
+            <th class="p-3 border-b text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="kategoriBody" class="divide-y text-sm"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/kategori.js"></script>
+</body>
+</html>
