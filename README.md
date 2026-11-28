@@ -127,4 +127,3 @@ Authorization: Bearer <token>
 | `PUT` | `/api/peminjaman/:id` | Memperbarui data atau status peminjaman | Ya | Admin, Mahasiswa |
 | `DELETE` | `/api/peminjaman/:id` | Menghapus / membatalkan data peminjaman | Ya | Admin, Mahasiswa |
 
-```
