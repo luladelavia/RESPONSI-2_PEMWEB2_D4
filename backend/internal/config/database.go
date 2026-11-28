@@ -29,5 +29,9 @@ func ConnectDB() *gorm.DB {
 		log.Fatal("Gagal migrasi tabel:", err)
 	}
 
+	if err := db.AutoMigrate(&model.Kategori{}, &model.Barang{}); err != nil {
+		log.Fatal("Gagal migrasi tabel:", err)
+	}
+
 	return db
 }

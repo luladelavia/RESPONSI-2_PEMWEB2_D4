@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"log"
 	"os"
 
@@ -18,7 +19,26 @@ func main() {
 	_ = godotenv.Load()
 
 	db := config.ConnectDB()
-	app := fiber.New()
+
+	app := fiber.New(fiber.Config{
+		ErrorHandler: func(c fiber.Ctx, err error) error {
+			code := fiber.StatusInternalServerError
+			message := "Terjadi kesalahan pada server"
+
+			var fiberErr *fiber.Error
+			if errors.As(err, &fiberErr) {
+				code = fiberErr.Code
+				if code < fiber.StatusInternalServerError {
+					message = fiberErr.Message
+				}
+			}
+
+			return c.Status(code).JSON(fiber.Map{
+				"status":  "error",
+				"message": message,
+			})
+		},
+	})
 
 	app.Use(recover.New())
 	app.Use(logger.New())
@@ -35,6 +55,14 @@ func main() {
 	kategori.Post("/", kategoriHandler.Create)
 	kategori.Put("/:id", kategoriHandler.Update)
 	kategori.Delete("/:id", kategoriHandler.Delete)
+
+	barangHandler := handler.NewBarangHandler(db)
+	barang := app.Group("/api/barang")
+	barang.Get("/", barangHandler.GetAll)
+	barang.Get("/:id", barangHandler.GetByID)
+	barang.Post("/", barangHandler.Create)
+	barang.Put("/:id", barangHandler.Update)
+	barang.Delete("/:id", barangHandler.Delete)
 
 	port := os.Getenv("PORT")
 	if port == "" {
