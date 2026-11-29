@@ -40,4 +40,13 @@ func SetupRoutes(app *fiber.App, db *gorm.DB) {
 	barang.Post("/", middleware.HanyaPeran("admin"), barangHandler.Create)
 	barang.Put("/:id", middleware.HanyaPeran("admin"), barangHandler.Update)
 	barang.Delete("/:id", middleware.HanyaPeran("admin"), barangHandler.Delete)
+
+	// Peminjaman (semua user login; mahasiswa hanya data miliknya, DELETE khusus Admin)
+	peminjamanHandler := handler.NewPeminjamanHandler(db)
+	peminjaman := app.Group("/api/peminjaman", middleware.AuthRequired())
+	peminjaman.Get("/", peminjamanHandler.GetAll)
+	peminjaman.Get("/:id", peminjamanHandler.GetByID)
+	peminjaman.Post("/", peminjamanHandler.Create)
+	peminjaman.Put("/:id", peminjamanHandler.Update)
+	peminjaman.Delete("/:id", middleware.HanyaPeran("admin"), peminjamanHandler.Delete)
 }
