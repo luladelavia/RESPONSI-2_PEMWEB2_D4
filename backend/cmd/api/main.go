@@ -4,9 +4,10 @@ import (
 	"errors"
 	"log"
 	"os"
+	"strings"
 
 	"labtrack/internal/config"
-	"labtrack/internal/handler"
+	"labtrack/internal/router"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/cors"
@@ -42,27 +43,28 @@ func main() {
 
 	app.Use(recover.New())
 	app.Use(logger.New())
-	app.Use(cors.New())
 
-	app.Get("/api/status", func(c fiber.Ctx) error {
-		return c.JSON(fiber.Map{"status": "ok"})
-	})
+	allowedOrigins := []string{"*"}
+	if envOrigins := strings.TrimSpace(os.Getenv("CORS_ORIGINS")); envOrigins != "" {
+		parts := strings.Split(envOrigins, ",")
+		var cleaned []string
+		for _, p := range parts {
+			if trimmed := strings.TrimSpace(p); trimmed != "" {
+				cleaned = append(cleaned, trimmed)
+			}
+		}
+		if len(cleaned) > 0 {
+			allowedOrigins = cleaned
+		}
+	}
 
-	kategoriHandler := handler.NewKategoriHandler(db)
-	kategori := app.Group("/api/kategori")
-	kategori.Get("/", kategoriHandler.GetAll)
-	kategori.Get("/:id", kategoriHandler.GetByID)
-	kategori.Post("/", kategoriHandler.Create)
-	kategori.Put("/:id", kategoriHandler.Update)
-	kategori.Delete("/:id", kategoriHandler.Delete)
+	app.Use(cors.New(cors.Config{
+		AllowOrigins: allowedOrigins,
+		AllowMethods: []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowHeaders: []string{"Origin", "Content-Type", "Accept", "Authorization"},
+	}))
 
-	barangHandler := handler.NewBarangHandler(db)
-	barang := app.Group("/api/barang")
-	barang.Get("/", barangHandler.GetAll)
-	barang.Get("/:id", barangHandler.GetByID)
-	barang.Post("/", barangHandler.Create)
-	barang.Put("/:id", barangHandler.Update)
-	barang.Delete("/:id", barangHandler.Delete)
+	router.SetupRoutes(app, db)
 
 	port := os.Getenv("PORT")
 	if port == "" {

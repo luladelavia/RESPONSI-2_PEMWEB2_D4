@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi - LabTrack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl font-bold text-gray-800">Registrasi Akun</h1>
+      <p class="text-sm text-gray-500 mt-1">Daftar sebagai Mahasiswa di LabTrack</p>
+    </div>
+
+    <div id="alertBox" class="hidden"></div>
+
+    <form id="registerForm" class="space-y-4">
+      <div>
+        <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+        <input
+          type="text"
+          id="nama"
+          required
+          minlength="3"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Contoh: Arifin Budi Kusuma"
+        >
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input
+          type="email"
+          id="email"
+          required
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="nama@student.unsoed.ac.id"
+        >
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Kata Sandi</label>
+        <input
+          type="password"
+          id="password"
+          required
+          minlength="6"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Minimal 6 karakter"
+        >
+      </div>
+
+      <button
+        type="submit"
+        id="btnRegister"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition"
+      >
+        Daftar
+      </button>
+    </form>
+
+    <p class="text-center text-sm text-gray-600 mt-4">
+      Sudah punya akun?
+      <a href="login.html" class="text-blue-600 hover:underline font-medium">Masuk di sini</a>
+    </p>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
