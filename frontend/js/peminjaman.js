@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8080/api";
+const API_BASE = "https://dd4.athafa.cloud/api";
 const PEMINJAMAN_URL = `${API_BASE}/peminjaman`;
 const BARANG_URL = `${API_BASE}/barang`;
 
