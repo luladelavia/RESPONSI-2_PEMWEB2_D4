@@ -26,7 +26,7 @@ func ConnectDB() *gorm.DB {
 		log.Fatal("Gagal koneksi ke database:", err)
 	}
 
-	if err := db.AutoMigrate(&model.User{}, &model.Kategori{}, &model.Barang{}); err != nil {
+	if err := db.AutoMigrate(&model.User{}, &model.Kategori{}, &model.Barang{}, &model.Peminjaman{}); err != nil {
 		log.Fatal("Gagal migrasi tabel:", err)
 	}
 

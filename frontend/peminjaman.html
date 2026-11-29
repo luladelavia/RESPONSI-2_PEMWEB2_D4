@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Peminjaman - LabTrack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <div class="flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">Manajemen Peminjaman Alat</h1>
+        <p class="text-sm text-gray-500">Transaksi peminjaman alat laboratorium — LabTrack</p>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="barang.html" class="text-blue-600 hover:underline">Data Barang</a>
+        <a href="kategori.html" class="text-blue-600 hover:underline">Kategori</a>
+        <a href="profile.html" class="text-gray-600 hover:underline">Profil</a>
+      </div>
+    </div>
+
+    <div id="alertBox" class="hidden rounded-lg p-4 text-sm border"></div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 id="formTitle" class="text-lg font-semibold text-gray-800">Ajukan Peminjaman</h2>
+        <button type="button" id="btnCancelEdit" class="hidden text-sm text-gray-600 hover:text-gray-900 underline">Batal Edit</button>
+      </div>
+
+      <form id="peminjamanForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="hidden" id="peminjamanId">
+
+        <div class="md:col-span-2">
+          <label for="barangId" class="block text-sm font-medium text-gray-700 mb-1">Barang <span class="text-red-500">*</span></label>
+          <select id="barangId" required class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">-- Memuat barang... --</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="tanggalPinjam" class="block text-sm font-medium text-gray-700 mb-1">Tanggal Pinjam <span class="text-red-500">*</span></label>
+          <input type="date" id="tanggalPinjam" required class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label for="tanggalKembali" class="block text-sm font-medium text-gray-700 mb-1">Tanggal Kembali</label>
+          <input type="date" id="tanggalKembali" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div id="statusWrap" class="hidden md:col-span-2">
+          <label for="statusInput" class="block text-sm font-medium text-gray-700 mb-1">Status (khusus Admin)</label>
+          <select id="statusInput" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="menunggu">Menunggu</option>
+            <option value="dipinjam">Dipinjam</option>
+            <option value="dikembalikan">Dikembalikan</option>
+            <option value="ditolak">Ditolak</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2 flex justify-end pt-2">
+          <button type="submit" id="btnSubmit" class="bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition">Simpan Peminjaman</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <h2 class="text-lg font-semibold text-gray-800">Daftar Peminjaman</h2>
+        <div class="flex flex-wrap gap-2">
+          <input type="text" id="searchInput" placeholder="Cari barang / peminjam..." class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <select id="filterStatus" class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Semua Status</option>
+            <option value="menunggu">Menunggu</option>
+            <option value="dipinjam">Dipinjam</option>
+            <option value="dikembalikan">Dikembalikan</option>
+            <option value="ditolak">Ditolak</option>
+          </select>
+          <button type="button" id="btnReload" class="border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm px-3 py-1.5 rounded-lg">Refresh</button>
+        </div>
+      </div>
+
+      <div id="loadingIndicator" class="hidden py-6 text-center text-sm text-gray-500">Memuat data peminjaman...</div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-600 bg-gray-50">
+              <th class="py-3 px-3 font-semibold">ID</th>
+              <th class="py-3 px-3 font-semibold">Peminjam</th>
+              <th class="py-3 px-3 font-semibold">Barang</th>
+              <th class="py-3 px-3 font-semibold">Tgl Pinjam</th>
+              <th class="py-3 px-3 font-semibold">Tgl Kembali</th>
+              <th class="py-3 px-3 font-semibold">Status</th>
+              <th class="py-3 px-3 font-semibold text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="peminjamanTableBody" class="divide-y divide-gray-100">
+            <tr><td colspan="7" class="py-6 text-center text-gray-400">Belum ada data.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mt-4 text-sm">
+        <span id="pageInfo" class="text-gray-500"></span>
+        <div class="flex gap-2">
+          <button type="button" id="btnPrev" class="border border-gray-300 hover:bg-gray-50 disabled:opacity-40 px-3 py-1.5 rounded-lg">&larr; Sebelumnya</button>
+          <button type="button" id="btnNext" class="border border-gray-300 hover:bg-gray-50 disabled:opacity-40 px-3 py-1.5 rounded-lg">Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-lg space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-semibold text-gray-800">Detail Peminjaman</h3>
+        <button type="button" id="btnCloseDetail" class="text-gray-400 hover:text-gray-700 text-xl">&times;</button>
+      </div>
+      <div id="detailContent" class="text-sm text-gray-700 space-y-2"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="btnCloseDetailFooter" class="bg-gray-800 hover:bg-gray-900 text-white text-sm px-4 py-2 rounded-lg">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/peminjaman.js"></script>
+</body>
+</html>
