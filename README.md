@@ -1,4 +1,4 @@
-# LabTrack — Sistem Informasi Inventaris dan Peminjaman Alat Laboratorium
+<img width="1222" height="293" alt="image" src="https://github.com/user-attachments/assets/c07219a6-e23c-45d5-ab7e-4a832eaa9f98" /># LabTrack — Sistem Informasi Inventaris dan Peminjaman Alat Laboratorium
 
 LabTrack adalah aplikasi web full-stack untuk membantu pengelolaan data inventaris perangkat Laboratorium Teknik Komputer dan proses peminjamannya. Melalui aplikasi ini, pengelola laboratorium (**Admin**) dapat mencatat kategori perangkat, mengelola data dan stok barang, serta memantau seluruh transaksi peminjaman. Pengguna (**Mahasiswa**) dapat melihat daftar alat yang tersedia dan mengajukan peminjaman sesuai hak aksesnya.
 
@@ -28,8 +28,8 @@ Ahmadin link video : https://youtu.be/cpYTIqerDJM?si=Vn0TFBdk3rgaZMJw
 ## URL Deployment & Video Presentasi
 
 * **Frontend (Produksi):** `[Isi URL Frontend Produksi]`
-* **Backend API (Produksi):** `[Isi URL Backend API Produksi]`
-* **Video Presentasi (YouTube):** `[Isi Tautan Video YouTube]`
+* **Backend API (Produksi):**(https://dd4.athafa.cloud (Cek status: https://dd4.athafa.cloud/api/status))
+* **Video Presentasi (YouTube):** 1. Arifin: https://youtu.be/yaibBryPXBc?si=bu_WDpnMCtG48UTY
 
 ---
 
