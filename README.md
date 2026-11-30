@@ -14,7 +14,6 @@ LabTrack adalah aplikasi web full-stack untuk membantu pengelolaan data inventar
 | **Ahmadin Irfan Fauzi** | `H1H024060` | CRUD Peminjaman, Relasi/Pagination, dan Frontend Deployment | `/api/peminjaman/*`, halaman pengelolaan peminjaman, deployment frontend |
 
 ---
-Ahmadin link video : https://youtu.be/cpYTIqerDJM?si=Vn0TFBdk3rgaZMJw
 
 ## Teknologi yang Digunakan
 
@@ -29,7 +28,9 @@ Ahmadin link video : https://youtu.be/cpYTIqerDJM?si=Vn0TFBdk3rgaZMJw
 
 * **Frontend (Produksi):** `[Isi URL Frontend Produksi]`
 * **Backend API (Produksi):**(https://dd4.athafa.cloud (Cek status: https://dd4.athafa.cloud/api/status))
-* **Video Presentasi (YouTube):** 1. Arifin: https://youtu.be/yaibBryPXBc?si=bu_WDpnMCtG48UTY
+* **Video Presentasi (YouTube):**
+  1. Arifin: https://youtu.be/yaibBryPXBc?si=bu_WDpnMCtG48UTY
+  2. Ahmadin: https://youtu.be/cpYTIqerDJM?si=Vn0TFBdk3rgaZMJw
 
 ---
 
