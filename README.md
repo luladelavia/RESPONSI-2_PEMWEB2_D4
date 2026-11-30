@@ -31,6 +31,7 @@ LabTrack adalah aplikasi web full-stack untuk membantu pengelolaan data inventar
 * **Video Presentasi (YouTube):**
   1. Arifin: https://youtu.be/yaibBryPXBc?si=bu_WDpnMCtG48UTY
   2. Ahmadin: https://youtu.be/cpYTIqerDJM?si=Vn0TFBdk3rgaZMJw
+  3. Lula: https://youtu.be/2qcsRycdJEA
 
 ---
 
